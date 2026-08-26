@@ -1,0 +1,327 @@
+<title>Antica Tradizione — Macelleria & Braceria</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --ink:#0c0a07;
+    --ink-2:#110d09;
+    --champ:#cbb079;        /* antique champagne gold */
+    --champ-hi:#e9d8ab;
+    --champ-lo:#9a7f4c;
+    --champ-deep:#6f5a34;
+    --ember:#b07347;        /* muted copper-ember */
+    --cream:#efe7d7;
+    --muted:#ab9e88;
+    --muted-2:#867a64;
+    --faint:#5e5541;
+    --hair:rgba(203,176,121,.30);
+    --hair-soft:rgba(203,176,121,.13);
+    --disp:"Cinzel","Trajan Pro",Georgia,"Times New Roman",serif;
+    --body:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(130% 100% at 50% -12%, #191309 0%, #0c0a07 52%, #070503 100%);
+    background-attachment:fixed;
+    color:var(--cream);
+    font-family:var(--body);
+    font-size:18px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    font-kerning:normal;font-feature-settings:"liga" 1,"kern" 1;
+    overflow-x:hidden;
+  }
+  .tex{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .tex.grain{opacity:.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .tex.glow{top:-320px;left:50%;transform:translateX(-50%);width:1100px;height:720px;
+    background:radial-gradient(closest-side, rgba(176,115,71,.12), rgba(176,115,71,0) 70%),
+               radial-gradient(closest-side, rgba(203,176,121,.10), rgba(203,176,121,0) 66%);filter:blur(10px);}
+
+  .page{position:relative;z-index:1;max-width:760px;margin:0 auto;
+    padding:clamp(26px,5vw,56px) clamp(16px,5vw,40px) clamp(40px,6vw,70px);
+    animation:rise .9s cubic-bezier(.2,.7,.2,1) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* delicate double keyline card */
+  .card{position:relative;
+    border:1px solid var(--hair);
+    outline:1px solid var(--hair-soft);outline-offset:7px;
+    padding:clamp(34px,6vw,72px) clamp(20px,6vw,64px) clamp(38px,6vw,60px);
+    background:linear-gradient(180deg, rgba(26,19,10,.30), rgba(9,7,4,.16));
+    box-shadow:inset 0 1px 0 rgba(255,240,210,.045), 0 50px 100px -60px rgba(0,0,0,.9);
+  }
+
+  /* ---------- Masthead ---------- */
+  header{text-align:center;position:relative}
+  header>*{position:relative;z-index:1}
+  .guilloche{position:absolute;top:-30px;left:50%;transform:translateX(-50%);
+    width:min(560px,94vw);height:340px;z-index:0;pointer-events:none;opacity:.9;
+    -webkit-mask:radial-gradient(closest-side,#000 52%,transparent 76%);
+    mask:radial-gradient(closest-side,#000 52%,transparent 76%);}
+
+  /* scroll reveal (fade + rise, GPU-friendly) */
+  .reveal{opacity:0;transform:translate3d(0,18px,0);
+    transition:opacity .62s ease, transform .62s cubic-bezier(.22,.72,.2,1);will-change:opacity,transform}
+  .reveal.in{opacity:1;transform:none}
+  .crest{width:118px;height:118px;margin:0 auto 26px;border-radius:50%;
+    display:grid;place-items:center;background:radial-gradient(circle at 50% 36%, #221a0d, #0a0805 74%);
+    box-shadow:0 0 0 1px var(--champ-deep),0 0 0 6px var(--ink),0 0 0 7px rgba(203,176,121,.30),
+      0 20px 44px -22px rgba(0,0,0,.9);}
+  .crest img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
+
+  .estd{font-family:var(--sans);font-size:10px;letter-spacing:.55em;text-transform:uppercase;color:var(--champ);margin:0 0 20px;padding-left:.55em}
+  h1{font-family:var(--disp);font-weight:600;
+    font-size:clamp(34px,8.5vw,60px);line-height:1.04;letter-spacing:.06em;margin:0;text-wrap:balance;
+    background:linear-gradient(100deg,
+      var(--champ-lo) 0%, var(--champ) 22%, var(--champ-hi) 36%, #fff4dc 44%,
+      var(--champ-hi) 52%, var(--champ) 70%, var(--champ-lo) 100%);
+    background-size:230% 100%;background-position:center;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(0,0,0,.4));
+    animation:foil 7.5s ease-in-out infinite;}
+  @keyframes foil{0%,100%{background-position:128% 0}50%{background-position:-28% 0}}
+  .sub{font-family:var(--body);font-style:italic;font-weight:400;font-size:clamp(16px,2.7vw,20px);color:var(--muted);margin:20px 0 0;letter-spacing:.01em}
+  .owner{font-family:var(--sans);font-size:10px;letter-spacing:.46em;text-transform:uppercase;color:var(--muted-2);margin:15px 0 0;padding-left:.46em}
+
+  .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px auto 0;max-width:300px;color:var(--champ-lo)}
+  .divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
+  .divider i{font-style:normal;font-size:10px;letter-spacing:.5em;color:var(--champ);opacity:.85;padding-left:.5em}
+
+  /* ---------- Section index ---------- */
+  nav.index{margin:26px auto 0;max-width:560px;text-align:center;
+    font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;line-height:2.6;color:var(--muted-2)}
+  nav.index a{color:var(--muted);text-decoration:none;transition:color .2s;white-space:nowrap}
+  nav.index a:hover,nav.index a:focus-visible{color:var(--champ-hi)}
+  nav.index .nav-sep{color:var(--champ-deep);margin:0 3px;font-size:6px;vertical-align:middle}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:clamp(48px,7.5vw,70px);scroll-margin-top:20px}
+  .sec-head{text-align:center;margin-bottom:26px}
+  .eyebrow{display:inline-block;font-family:var(--disp);font-weight:500;
+    font-size:clamp(18px,3.4vw,23px);letter-spacing:.22em;text-transform:uppercase;color:var(--champ-hi);padding-left:.22em}
+  .eyebrow .fleur{display:block;font-size:9px;color:var(--champ-lo);margin-top:11px;letter-spacing:.4em}
+  .sec-note{font-family:var(--body);font-style:italic;font-size:16px;color:var(--muted-2);margin:8px auto 0;max-width:46ch}
+
+  .item{padding:13px 0;border-bottom:1px solid var(--hair-soft)}
+  .list .item:last-child{border-bottom:0}
+  .item-top{display:flex;align-items:baseline;gap:12px}
+  .name{font-family:var(--body);font-size:21px;font-weight:500;color:var(--cream);letter-spacing:.01em;line-height:1.25}
+  .flame{color:var(--ember);font-size:9px;margin-left:6px;vertical-align:middle;opacity:.85}
+  .dots{flex:1;border-bottom:1px dotted var(--champ-deep);transform:translateY(-5px);min-width:14px;opacity:.5}
+  .price{font-family:var(--body);font-variant-numeric:tabular-nums;font-size:20px;font-weight:500;color:var(--champ-hi);white-space:nowrap;letter-spacing:.02em}
+  .price small{font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:400;letter-spacing:.05em}
+  .price::before{content:"€\00a0";font-size:13px;color:var(--champ-lo);font-weight:400}
+  .price--txt{font-style:italic;font-weight:400;font-size:16px;color:var(--muted)}
+  .price--txt::before{content:none}
+  .desc{margin:3px 0 0;max-width:56ch;font-size:15.5px;font-style:italic;font-weight:400;color:var(--muted);line-height:1.5}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 52px}
+  @media (max-width:580px){.grid{grid-template-columns:1fr}}
+
+  /* ---------- Featured — Grill Day ---------- */
+  .featured{text-align:center;position:relative;
+    border:1px solid var(--hair);outline:1px solid var(--hair-soft);outline-offset:5px;
+    padding:clamp(30px,6vw,46px) clamp(22px,5vw,40px);
+    background:radial-gradient(120% 150% at 50% 0%, rgba(176,115,71,.10), rgba(0,0,0,0) 62%),
+               linear-gradient(180deg, rgba(26,19,10,.5), rgba(9,7,4,.24));}
+  .feat-kicker{font-family:var(--sans);font-size:10px;letter-spacing:.44em;text-transform:uppercase;color:var(--champ);margin:0 0 12px;padding-left:.44em}
+  .feat-title{font-family:var(--disp);font-weight:600;font-size:clamp(24px,5.5vw,36px);margin:0;letter-spacing:.1em;text-transform:uppercase;
+    background:linear-gradient(180deg,var(--champ-hi),var(--champ) 58%,var(--champ-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .feat-desc{font-family:var(--body);font-style:italic;color:var(--muted);max-width:46ch;margin:14px auto 0;font-size:16.5px;line-height:1.5}
+  .feat-price{font-family:var(--body);font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;color:var(--champ-hi);margin:18px 0 0}
+  .feat-price::before{content:"€\00a0";font-size:18px;color:var(--champ-lo)}
+
+  /* ---------- Recensioni ---------- */
+  .review{max-width:520px;margin:0 auto;text-align:center;
+    border:1px solid var(--hair);outline:1px solid var(--hair-soft);outline-offset:5px;
+    padding:clamp(28px,5vw,42px) clamp(20px,4vw,36px);
+    background:linear-gradient(180deg, rgba(26,19,10,.42), rgba(9,7,4,.2));}
+  .stars{font-size:22px;letter-spacing:.3em;padding-left:.3em;color:var(--champ-hi);filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+  .review-lead{font-family:var(--body);font-style:italic;font-size:17px;color:var(--muted);margin:15px auto 0;max-width:40ch;line-height:1.5}
+  .review-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    padding:14px 24px;border-radius:2px;transition:transform .2s ease,filter .2s ease,border-color .2s ease,color .2s ease}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn-gold{background:linear-gradient(180deg,var(--champ-hi),var(--champ) 58%,var(--champ-lo));color:#2a1c0a;font-weight:600;
+    box-shadow:0 12px 26px -14px rgba(203,176,121,.65)}
+  .btn-gold svg{fill:#2a1c0a}
+  .btn-gold:hover,.btn-gold:focus-visible{filter:brightness(1.08);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--hair);color:var(--champ);background:rgba(0,0,0,.15)}
+  .btn-ghost svg{fill:currentColor}
+  .btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--champ);color:var(--champ-hi);transform:translateY(-2px)}
+  @media (max-width:430px){.review-cta{flex-direction:column}.btn{width:100%}}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:clamp(56px,8vw,80px);text-align:center;border-top:1px solid var(--hair-soft);padding-top:40px}
+  .seal{width:98px;height:98px;display:block;margin:0 auto;filter:drop-shadow(0 9px 15px rgba(0,0,0,.55))}
+  .seal .seal-txt{font-family:var(--disp);font-weight:600;letter-spacing:.24em;fill:#e7b9a6;opacity:.85}
+  .seal .seal-mono{font-family:var(--disp);font-weight:700;fill:#efc7b6}
+  .foot-name{font-family:var(--sans);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted-2);margin-top:14px}
+  .foot-phone{display:inline-flex;align-items:center;gap:10px;margin-top:18px;text-decoration:none;
+    font-family:var(--body);font-size:19px;letter-spacing:.04em;color:var(--champ-hi);font-variant-numeric:tabular-nums;transition:color .2s}
+  .foot-phone:hover,.foot-phone:focus-visible{color:#fff}
+  .foot-phone svg{width:15px;height:15px;stroke:var(--champ);fill:none;stroke-width:1.6;flex:none}
+  .socials{display:flex;justify-content:center;gap:14px;margin-top:24px}
+  .socials a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--hair);color:var(--champ);transition:all .22s;background:rgba(0,0,0,.18)}
+  .socials a:hover,.socials a:focus-visible{border-color:var(--champ);color:var(--ink);background:linear-gradient(180deg,var(--champ-hi),var(--champ));transform:translateY(-2px)}
+  .socials svg{width:19px;height:19px;fill:currentColor;display:block}
+  .foot-tag{font-family:var(--body);font-style:italic;color:var(--faint);font-size:15px;margin-top:26px}
+
+  a:focus-visible{outline:2px solid var(--champ);outline-offset:3px;border-radius:2px}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .page{animation:none}
+    h1{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+
+<div class="tex glow"></div>
+<div class="tex grain"></div>
+
+<div class="page">
+ <div class="card">
+   <header>
+     <canvas id="guilloche" class="guilloche" aria-hidden="true"></canvas>
+     <div class="crest"><img src="data:image/png;base64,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ZmbmyJEj1to0TU+fPn3ppZc+/PDDzzzzzMTExNq1a9euXbtq1Srv/bZt2zj637Jly9atW1utFgB0u90zZ8584hOfWLNmjff+4x//eL1en5ubO3z4cLPZHBkZectb3sIWf+21115xxRXNZrNare7YsaO/v39hYWHdunWtVuuCCy7Ytm2b2EdOPE8MZdt+9NAoz099vtBDPIqWR5DDBut5NPrp2gIE35mVs1QM80itbkA1bSXaFJgzFAFXDAvVYjONfgsLC29+85u3bds2ODh46NChTZs2bdu27aGHHqrVanEc33jjjePj46dPn2632+973/uSJNm+ffvw8PBb3/rW/fv3b9myZf369du3bx8cHHz++ecrlUp/f//Y2NjY2NjCwsKll1768ssvnzhx4jd/8zeffPLJW265Zfny5YODg9batWvX7tq16+DBg29729ve9KY3bdmyZd++fWvXrp2cnLz77rtvvfXW6enpF198kaOJQHGFP5KTlLFED1wkCioigNIRMFyeLeRGwkqNe/q87qasRNpEtJBE/LpqoCGx3W7/wi/8wquvvvrYY48BwOHDh7vdLscRzrl2u33//fe/9NJLSZK0Wq0TJ05UKpXnnntuxYoVPIO3f//+hx9++Nprr+10Ot1ut6+v77777tuxY8fu3bsfeeSRoaGh48ePT09Pr1mzZuPGjZ/+9Keffvrp4eHhBx544OWXX96wYcOVV175uc997pvf/CYb09atWwHgN37jN6ampnhrorZ7QQ6RkOg+/ykQou/UzBTQkkMrbnApMw/dBKpiXSBVUZNzBSGgXlDM9wR5WYAAXqXGlUrloYceuuOOO9761reOjY2tWLFiYGAgjuM0TVeuXDk8POycO3bs2MzMzOjo6C/+4i8ODAycf/75Tz755Jo1a773ve+9/e1vv/TSS7/97W9Xq1Xv/fnnn1+tVr/zne9whWJ0dHTlypXLly8/evRoFEV/8zd/s2bNmkqlsn79+jVr1jC03nvvvUNDQ3Ecr127ds+ePZdddtn73vc+TiHKeqbRIjCdMk80b5e0mLIX0PzMmM+Rj8hQLIaUH9MhgD6JxZknMTjdjvwvQ0X1FkK5rd1uX3zxxVwQY5Sbmpry3g8PDw8NDfG6hjRNV69ezcU9Y8z4+PihQ4cWFhY2btyYpimLhIhWrlyJiCdPnuR7vPfNZnNoaIhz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" alt="Emblema Antica Tradizione"></div>
+     <p class="estd">Macelleria &amp; Braceria</p>
+     <h1>Antica<br>Tradizione</h1>
+     <p class="sub">La carne alla brace, dalla nostra bottega</p>
+     <p class="owner">di Fuso Michele</p>
+     <div class="divider"><i>&#10086;</i></div>
+     <nav class="index"><a href="#crudi">I Crudi</a> <span class="nav-sep">&#9670;</span> <a href="#antipasti">Taglieri &amp; Antipasti</a> <span class="nav-sep">&#9670;</span> <a href="#polpette">Le Polpette</a> <span class="nav-sep">&#9670;</span> <a href="#sfizi">Fritti &amp; Sfizi</a> <span class="nav-sep">&#9670;</span> <a href="#brace">La Brace</a> <span class="nav-sep">&#9670;</span> <a href="#panini">I Panini</a> <span class="nav-sep">&#9670;</span> <a href="#contorni">Contorni di Verdure</a> <span class="nav-sep">&#9670;</span> <a href="#dolci">Dolci</a> <span class="nav-sep">&#9670;</span> <a href="#birre">Birre</a> <span class="nav-sep">&#9670;</span> <a href="#bevande">Bevande</a> <span class="nav-sep">&#9670;</span> <a href="#recensioni">Recensioni</a></nav>
+   </header>
+
+   <section id="crudi"><div class="sec-head"><span class="eyebrow">I Crudi<span class="fleur">&#9670;</span></span><p class="sec-note">Battute e carpacci, tagliati al momento</p></div><div class="grid"><div class="item"><div class="item-top"><span class="name">Tartare di Scottona</span><span class="dots"></span><span class="price">18</span></div></div><div class="item"><div class="item-top"><span class="name">Tartare di Cavallo</span><span class="dots"></span><span class="price">18</span></div></div><div class="item"><div class="item-top"><span class="name">Carpaccio di Scottona</span><span class="dots"></span><span class="price">15</span></div></div><div class="item"><div class="item-top"><span class="name">Carpaccio di Cavallo</span><span class="dots"></span><span class="price">15</span></div></div><div class="item"><div class="item-top"><span class="name">Carpaccio di Angus Affumicato</span><span class="dots"></span><span class="price">18</span></div></div></div></section><section id="antipasti"><div class="sec-head"><span class="eyebrow">Taglieri &amp; Antipasti<span class="fleur">&#9670;</span></span></div><div class="list"><div class="item"><div class="item-top"><span class="name">Tagliere di Salumi e Formaggi</span><span class="dots"></span><span class="price">25</span></div><p class="desc">Selezione della macelleria</p></div><div class="item"><div class="item-top"><span class="name">Piatto Capocollo e Burratina</span><span class="dots"></span><span class="price">15</span></div></div><div class="item"><div class="item-top"><span class="name">Piatto di Porchetta</span><span class="dots"></span><span class="price">15</span></div><p class="desc">Fonduta cacio e pepe</p></div><div class="item"><div class="item-top"><span class="name">Mortadella Santo e Provolone di Recco</span><span class="dots"></span><span class="price">10</span></div></div><div class="item"><div class="item-top"><span class="name">Mortadella Arrosto e Caciocavallo Fuso</span><span class="dots"></span><span class="price">12</span></div></div><div class="item"><div class="item-top"><span class="name">’Ntrame di Cavallo al Sugo</span><span class="dots"></span><span class="price">12</span></div></div><div class="item"><div class="item-top"><span class="name">Pezzetti di Cavallo</span><span class="dots"></span><span class="price">13</span></div></div></div></section><section id="polpette"><div class="sec-head"><span class="eyebrow">Le Polpette<span class="fleur">&#9670;</span></span></div><div class="list"><div class="item"><div class="item-top"><span class="name">Polpette di Carne</span><span class="dots"></span><span class="price">8</span></div></div><div class="item"><div class="item-top"><span class="name">Polpette di Melanzane</span><span class="dots"></span><span class="price">6</span></div></div><div class="item"><div class="item-top"><span class="name">Polpette di Asino</span><span class="dots"></span><span class="price">10</span></div></div><div class="item"><div class="item-top"><span class="name">Polpette di Agnello</span><span class="dots"></span><span class="price">12</span></div></div><div class="item"><div class="item-top"><span class="name">Polpette Pulled</span><span class="dots"></span><span class="price">12</span></div><p class="desc">Cheddar, salsa bbq</p></div></div></section><section id="sfizi"><div class="sec-head"><span class="eyebrow">Fritti &amp; Sfizi<span class="fleur">&#9670;</span></span></div><div class="grid"><div class="item"><div class="item-top"><span class="name">Patatine Fritte</span><span class="dots"></span><span class="price">4</span></div></div><div class="item"><div class="item-top"><span class="name">Panzerotti di Patate</span><span class="dots"></span><span class="price">6</span></div></div></div></section><section id="brace"><div class="sec-head"><span class="eyebrow">La Brace<span class="fleur">&#9670;</span></span><p class="sec-note">Le nostre carni alla griglia, dal bancone alla brace</p></div><div class="list"><div class="item"><div class="item-top"><span class="name">Costata di Scottona <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price price--txt">al kg</span></div></div><div class="item"><div class="item-top"><span class="name">Costata di Cavallo <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price price--txt">al kg</span></div></div><div class="item"><div class="item-top"><span class="name">Costata di Maiale <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">12&nbsp;<small>/ pz</small></span></div></div><div class="item"><div class="item-top"><span class="name">Costine BBQ <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">20&nbsp;<small>/ pz</small></span></div></div><div class="item"><div class="item-top"><span class="name">Fettina di Scottona <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">15&nbsp;<small>/ pz</small></span></div></div><div class="item"><div class="item-top"><span class="name">Fettina di Cavallo <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">15&nbsp;<small>/ pz</small></span></div></div><div class="item"><div class="item-top"><span class="name">Tagliata di Scottona <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">18</span></div><p class="desc">Rucola, grana a scaglie, olio extravergine</p></div><div class="item"><div class="item-top"><span class="name">Tagliata di Cavallo <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">18</span></div><p class="desc">Rucola, grana a scaglie, olio extravergine</p></div><div class="item"><div class="item-top"><span class="name">Tagliata di Pollo <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">15</span></div><p class="desc">Rucola, grana a scaglie, olio extravergine</p></div><div class="item"><div class="item-top"><span class="name">Brisket di Scottona <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">18</span></div><p class="desc">In piatto, con patate al forno</p></div><div class="item"><div class="item-top"><span class="name">Salsiccia <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">10&nbsp;<small>/ pz</small></span></div></div><div class="item"><div class="item-top"><span class="name">Bombette Miste <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">15</span></div></div><div class="item"><div class="item-top"><span class="name">Involtini di Agnello <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">12</span></div></div><div class="item"><div class="item-top"><span class="name">Arrosticini di Diaframma di Scottona <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">12</span></div></div><div class="item"><div class="item-top"><span class="name">Arrosticini di Asino <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">12</span></div></div><div class="item"><div class="item-top"><span class="name">Arrosticini di Agnello <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">12</span></div></div><div class="item"><div class="item-top"><span class="name">Hamburger di Scottona <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">10</span></div></div><div class="item"><div class="item-top"><span class="name">Hamburger di Cavallo <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">10</span></div></div><div class="item"><div class="item-top"><span class="name">Hamburger di Maiale <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">8</span></div></div><div class="item"><div class="item-top"><span class="name">Straccetti di Maiale BBQ <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">13</span></div><p class="desc">Salsa cheddar</p></div><div class="item"><div class="item-top"><span class="name">Straccetti di Cavallo Cacio e Pepe <span class="flame">&#9650;</span></span><span class="dots"></span><span class="price">13</span></div></div></div></section><section id="panini"><div class="sec-head"><span class="eyebrow">I Panini<span class="fleur">&#9670;</span></span><p class="sec-note">Buns e ciabattine, pane artigianale</p></div><div class="list"><div class="item"><div class="item-top"><span class="name">Buns Hamburger di Scottona</span><span class="dots"></span><span class="price">14</span></div><p class="desc">Hamburger di scottona 200 g, caciocavallo, pomodoro confit, cetriolo, zucchine, salsa bbq white</p></div><div class="item"><div class="item-top"><span class="name">Buns Hamburger di Cavallo</span><span class="dots"></span><span class="price">14</span></div><p class="desc">Hamburger di cavallo 200 g, caciocavallo, cipolla caramellata, pomodoro confit, cetriolo, salsa bbq</p></div><div class="item"><div class="item-top"><span class="name">Buns con Brisket</span><span class="dots"></span><span class="price">16</span></div><p class="desc">Brisket di scottona, cheddar, insalata coleslaw, patate al forno, salsa bbq whisky</p></div><div class="item"><div class="item-top"><span class="name">Buns con Pulled Pork</span><span class="dots"></span><span class="price">16</span></div><p class="desc">Pulled pork, cheddar, insalata coleslaw, salsa bbq</p></div><div class="item"><div class="item-top"><span class="name">Buns Hamburger di Maialino</span><span class="dots"></span><span class="price">10</span></div><p class="desc">Hamburger di maiale 180 g, formaggio, lattuga, pomodoro, patatine, ketchup, maionese</p></div><div class="item"><div class="item-top"><span class="name">Buns Hamburger di Pollo</span><span class="dots"></span><span class="price">10</span></div><p class="desc">Hamburger di pollo 180 g, cheddar, lattuga, pomodoro, salsa yogurt alle erbe</p></div><div class="item"><div class="item-top"><span class="name">Ciabattina Porchetta</span><span class="dots"></span><span class="price">12</span></div><p class="desc">Porchetta artigianale, caciocavallo, cipolla caramellata, pomodoro confit, patate al forno</p></div><div class="item"><div class="item-top"><span class="name">Ciabattina Bombette</span><span class="dots"></span><span class="price">12</span></div><p class="desc">Bombette miste, caciocavallo, insalata, pomodoro confit</p></div><div class="item"><div class="item-top"><span class="name">Ciabattina Capocollo di Maiale</span><span class="dots"></span><span class="price">9</span></div><p class="desc">Fettina di capocollo, formaggio, insalata, pomodoro, patatine, ketchup, maionese</p></div><div class="item"><div class="item-top"><span class="name">Ciabattina Fettina di Scottona</span><span class="dots"></span><span class="price">9</span></div><p class="desc">Fettina di scottona, formaggio, lattuga, pomodoro, patatine, ketchup, maionese</p></div><div class="item"><div class="item-top"><span class="name">Ciabattina Fettina di Cavallo</span><span class="dots"></span><span class="price">9</span></div><p class="desc">Fettina di cavallo, formaggio, lattuga, pomodoro, patatine, ketchup, maionese</p></div><div class="item"><div class="item-top"><span class="name">Ciabattina Salsiccia Dolce</span><span class="dots"></span><span class="price">9</span></div><p class="desc">Salsiccia dolce, formaggio, insalata, pomodoro, patatine, ketchup, maionese</p></div><div class="item"><div class="item-top"><span class="name">Ciabattina Salsiccia Piccante</span><span class="dots"></span><span class="price">9</span></div><p class="desc">Salsiccia piccante, formaggio, insalata, pomodoro, patatine, ketchup, maionese</p></div><div class="item"><div class="item-top"><span class="name">Ciabattina Pezzetti al Sugo</span><span class="dots"></span><span class="price">7</span></div></div></div></section><section id="contorni"><div class="sec-head"><span class="eyebrow">Contorni di Verdure<span class="fleur">&#9670;</span></span></div><div class="grid"><div class="item"><div class="item-top"><span class="name">Insalata Verde</span><span class="dots"></span><span class="price">4</span></div></div><div class="item"><div class="item-top"><span class="name">Insalata Mista</span><span class="dots"></span><span class="price">4</span></div></div><div class="item"><div class="item-top"><span class="name">Patate al Forno</span><span class="dots"></span><span class="price">6</span></div></div><div class="item"><div class="item-top"><span class="name">Verdure Grigliate</span><span class="dots"></span><span class="price">8</span></div></div></div></section><section id="grillday"><div class="featured"><p class="feat-kicker">La proposta della casa</p><h2 class="feat-title">Menù Grill Day</h2><p class="feat-desc">Menù singolo, a persona &middot; misto di carne alla brace, contorni di verdure grigliate e patate al forno</p><p class="feat-price">25</p></div></section><section id="dolci"><div class="sec-head"><span class="eyebrow">Dolci<span class="fleur">&#9670;</span></span></div><div class="grid"><div class="item"><div class="item-top"><span class="name">Tiramisù</span><span class="dots"></span><span class="price">6</span></div></div><div class="item"><div class="item-top"><span class="name">Delizia al Limone</span><span class="dots"></span><span class="price">6</span></div></div><div class="item"><div class="item-top"><span class="name">Soufflé al Cioccolato</span><span class="dots"></span><span class="price">6</span></div></div><div class="item"><div class="item-top"><span class="name">Sorbetto al Limone</span><span class="dots"></span><span class="price">4</span></div></div></div></section><section id="birre"><div class="sec-head"><span class="eyebrow">Birre<span class="fleur">&#9670;</span></span></div><div class="grid"><div class="item"><div class="item-top"><span class="name">Solare — Ambrata</span><span class="dots"></span><span class="price">6&nbsp;<small>/ 12</small></span></div><p class="desc">33cl / 75cl</p></div><div class="item"><div class="item-top"><span class="name">Zefira — Bionda</span><span class="dots"></span><span class="price">6&nbsp;<small>/ 12</small></span></div><p class="desc">33cl / 75cl</p></div><div class="item"><div class="item-top"><span class="name">Messina Cristalli di Sale</span><span class="dots"></span><span class="price">5</span></div></div><div class="item"><div class="item-top"><span class="name">Ichnusa</span><span class="dots"></span><span class="price">4</span></div></div><div class="item"><div class="item-top"><span class="name">Ichnusa Non Filtrata</span><span class="dots"></span><span class="price">4</span></div></div><div class="item"><div class="item-top"><span class="name">Peroni</span><span class="dots"></span><span class="price">3</span></div></div><div class="item"><div class="item-top"><span class="name">Beck’s</span><span class="dots"></span><span class="price">3</span></div></div><div class="item"><div class="item-top"><span class="name">Heineken</span><span class="dots"></span><span class="price">3</span></div></div></div></section><section id="bevande"><div class="sec-head"><span class="eyebrow">Bevande<span class="fleur">&#9670;</span></span></div><div class="grid"><div class="item"><div class="item-top"><span class="name">Acqua Naturale</span><span class="dots"></span><span class="price">1,50&nbsp;<small>/ 2,50</small></span></div><p class="desc">50cl / 1L</p></div><div class="item"><div class="item-top"><span class="name">Acqua Frizzante</span><span class="dots"></span><span class="price">1,50&nbsp;<small>/ 2,50</small></span></div><p class="desc">50cl / 1L</p></div><div class="item"><div class="item-top"><span class="name">Coca Cola</span><span class="dots"></span><span class="price">3</span></div></div><div class="item"><div class="item-top"><span class="name">Coca Cola Zero</span><span class="dots"></span><span class="price">3</span></div></div><div class="item"><div class="item-top"><span class="name">Fanta</span><span class="dots"></span><span class="price">3</span></div></div><div class="item"><div class="item-top"><span class="name">Estathè Limone</span><span class="dots"></span><span class="price">3</span></div></div><div class="item"><div class="item-top"><span class="name">Estathè Pesca</span><span class="dots"></span><span class="price">3</span></div></div></div></section>
+
+   <section id="recensioni">
+     <div class="sec-head">
+       <span class="eyebrow">Recensioni<span class="fleur">&#9670;</span></span>
+       <p class="sec-note">La vostra opinione è la nostra migliore insegna</p>
+     </div>
+     <div class="review">
+       <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+       <p class="review-lead">Avete gustato le nostre carni alla brace? Raccontatelo a chi ancora non ci conosce.</p>
+       <div class="review-cta">
+         <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Antica+Tradizione+Macelleria+Cutrofiano" target="_blank" rel="noopener">
+           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.2 6.6 11.3 7.3 11.9.4.3 1 .3 1.4 0C13.4 21.3 20 15.2 20 10c0-4.4-3.6-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+           Lascia una recensione
+         </a>
+         <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Antica+Tradizione+Macelleria+Cutrofiano" target="_blank" rel="noopener">
+           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-5 0-9 4.5-10 7 1 2.5 5 7 10 7s9-4.5 10-7c-1-2.5-5-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6.2A2.2 2.2 0 1 0 12 14.2 2.2 2.2 0 0 0 12 9.8z"/></svg>
+           Leggi le recensioni
+         </a>
+       </div>
+     </div>
+   </section>
+
+   <footer>
+     <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Sigillo Antica Tradizione">
+       <defs>
+         <radialGradient id="wax" cx="42%" cy="36%" r="72%">
+           <stop offset="0%" stop-color="#a2402f"/>
+           <stop offset="52%" stop-color="#7c261c"/>
+           <stop offset="100%" stop-color="#511311"/>
+         </radialGradient>
+         <filter id="rough" x="-20%" y="-20%" width="140%" height="140%">
+           <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" result="n"/>
+           <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+         </filter>
+         <path id="sring" d="M60,60 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/>
+       </defs>
+       <g filter="url(#rough)">
+         <circle cx="60" cy="60" r="47" fill="url(#wax)"/>
+         <circle cx="60" cy="60" r="47" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.2"/>
+         <circle cx="60" cy="60" r="39" fill="none" stroke="rgba(255,214,196,.22)" stroke-width="1"/>
+         <text class="seal-txt" font-size="8.4"><textPath href="#sring" startOffset="0%">&#160;&#183;&#160;ANTICA TRADIZIONE&#160;&#183;&#160;MACELLERIA&#160;&#183;&#160;</textPath></text>
+         <text class="seal-mono" x="60" y="70" text-anchor="middle" font-size="30" letter-spacing="2">AT</text>
+       </g>
+     </svg>
+     <p class="foot-name">Antica Tradizione &middot; Macelleria &amp; Braceria</p>
+     <a class="foot-phone" href="tel:+393427914923">
+       <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+       Prenotazioni &middot; 342 791 4923
+     </a>
+     <div class="socials">
+       <a href="https://www.anticatradizionemacelleria.it/" target="_blank" rel="noopener" aria-label="Sito web">
+         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.8a15.7 15.7 0 0 0-1.3-3.4A8 8 0 0 1 18.9 8zM12 4c.8 1 1.5 2.4 1.9 4h-3.8C10.5 6.4 11.2 5 12 4zM4.3 14a7.9 7.9 0 0 1 0-4h3.2a17.6 17.6 0 0 0 0 4zm.8 2h2.8c.3 1.2.8 2.4 1.3 3.4A8 8 0 0 1 5.1 16zm2.8-8H5.1a8 8 0 0 1 4.1-3.4A15.7 15.7 0 0 0 7.9 8zM12 20c-.8-1-1.5-2.4-1.9-4h3.8c-.4 1.6-1.1 3-1.9 4zm2.3-6H9.7a15.4 15.4 0 0 1 0-4h4.6a15.4 15.4 0 0 1 0 4zm.4 5.4c.5-1 1-2.2 1.3-3.4h2.8a8 8 0 0 1-4.1 3.4zM16.5 14a17.6 17.6 0 0 0 0-4h3.2a7.9 7.9 0 0 1 0 4z"/></svg>
+       </a>
+       <a href="https://www.instagram.com/antica_tradizione_macelleria" target="_blank" rel="noopener" aria-label="Instagram">
+         <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .4 1.4.9.5.4.7.8.9 1.4.1.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.4 1-.9 1.4-.4.5-.8.7-1.4.9-.4.1-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.4-1.4-.9-.5-.4-.7-.8-.9-1.4-.1-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.4-1 .9-1.4.4-.5.8-.7 1.4-.9.4-.1 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm6.3-8.2a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>
+       </a>
+       <a href="https://www.facebook.com/share/1BDbkcX7ox/" target="_blank" rel="noopener" aria-label="Facebook">
+         <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l.5-3H14v-2c0-.9.3-1.5 1.6-1.5H17V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.8V22h3.2z"/></svg>
+       </a>
+       <a href="https://www.tiktok.com/@anticattadizionemaceller" target="_blank" rel="noopener" aria-label="TikTok">
+         <svg viewBox="0 0 24 24"><path d="M16.5 2h-2.9v13.1a2.5 2.5 0 1 1-2.5-2.5c.2 0 .4 0 .6.1V9.7a5.6 5.6 0 0 0-.6 0 5.4 5.4 0 1 0 5.4 5.4V8.3a6.5 6.5 0 0 0 3.8 1.2V6.6a3.7 3.7 0 0 1-1.8-.5 3.7 3.7 0 0 1-2-3.3V2z"/></svg>
+       </a>
+       <a href="https://youtube.com/@anticatradizionemacelleria" target="_blank" rel="noopener" aria-label="YouTube">
+         <svg viewBox="0 0 24 24"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 4.9 12 4.9 12 4.9s-7 0-8.9.5A3 3 0 0 0 1 7.5 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3z"/></svg>
+       </a>
+     </div>
+     <p class="foot-tag">Dalla bottega alla brace &middot; di Fuso Michele</p>
+   </footer>
+ </div>
+</div>
+
+<script>
+(function(){
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- guilloché engraving (canvas rosette) ---- */
+  try{
+    var c=document.getElementById('guilloche');
+    if(c && c.getContext){
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      var w=c.clientWidth, h=c.clientHeight;
+      c.width=w*dpr; c.height=h*dpr;
+      var x=c.getContext('2d');
+      x.scale(dpr,dpr); x.translate(w/2,h/2);
+      x.lineWidth=0.5; x.strokeStyle='rgba(203,176,121,0.12)';
+      var R=Math.min(w,h)/2;
+      for(var k=0;k<6;k++){
+        var A=R*(0.30+k*0.105), B=A*0.26, f=5+k, ph=k*0.4;
+        x.beginPath();
+        for(var t=0;t<=Math.PI*2+0.02;t+=0.012){
+          var r=A+B*Math.cos(f*t+ph);
+          var px=r*Math.cos(t), py=r*Math.sin(t);
+          if(t===0)x.moveTo(px,py); else x.lineTo(px,py);
+        }
+        x.closePath(); x.stroke();
+      }
+    }
+  }catch(e){}
+
+  /* ---- gentle fade+rise reveal, staggered per dish (mobile-friendly) ---- */
+  var secs=document.querySelectorAll('section');
+  function bits(sec){
+    var b=sec.querySelectorAll('.sec-head, .item, .featured, .review');
+    return b.length ? b : [sec];
+  }
+  if(rm || !('IntersectionObserver' in window)){
+    secs.forEach(function(sec){ bits(sec).forEach(function(el){ el.classList.add('reveal','in'); }); });
+    return;
+  }
+  secs.forEach(function(sec){ bits(sec).forEach(function(el){ el.classList.add('reveal'); }); });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var els=bits(en.target);
+      els.forEach(function(el,i){
+        el.style.transitionDelay=(Math.min(i,10)*55)+'ms';
+        el.classList.add('in');
+      });
+      io.unobserve(en.target);
+    });
+  }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+  secs.forEach(function(sec){ io.observe(sec); });
+})();
+</script>

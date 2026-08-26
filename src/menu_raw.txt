@@ -1,0 +1,87 @@
+HEAD	ANTICA TRADIZIONE MACELLERIA
+HEAD	Macelleria - Braceria
+HEAD	ANTIPASTI
+ITEM	MortAdella Santo e Provolone Recco	€ 10.00
+ITEM	Patatine Fritte	€ 4.00
+ITEM	Panzerotti Patate	€ 6.00
+ITEM	Tartare Cavallo	€ 18.00
+ITEM	Tagliere Salumi Formaggi	€ 25.00
+ITEM	Piatto PorchettaIngredienti:, fonduta cacio pepe	15,00€
+ITEM	Polpette Melanzane	€ 6.00
+ITEM	Carpaccio Cavallo	€ 15.00
+ITEM	Carpaccio Scottona	€ 15.00
+ITEM	Ntrame Cavallo Sugo	€ 12.00
+ITEM	Pezzetti Di Cavallo	€ 13.00
+ITEM	Polpette Asino	€ 10.00
+ITEM	Polpette Carne	€ 8.00
+ITEM	Polpette Pulledingredienti: cheddar, salsa bbq	€ 12.00
+ITEM	Tartare Scottona	€ 18.00
+ITEM	Mort. Arrosto Caciocavallo Fuso	€ 12.00
+ITEM	Carpaccio Di Angus Affumicato	€ 18.00
+ITEM	Polpette Agnello	€ 12.00
+ITEM	Piatto Capocollo e Burratina	€ 15.00
+HEAD	CARNE COTTA
+ITEM	Costata Di Cavallo	€ al kg
+ITEM	Costata Di Maiale	€ 12.00pz
+ITEM	Costata Di Scottona	€ al kg
+ITEM	Costine Bbq	€20.00pz
+ITEM	Fettina Di Cavallo	€ 15.00pz
+ITEM	Fettina Di Scottona	€ 15.00pz
+ITEM	Salsiccia	€ 10.00pz
+ITEM	Hamburger Cavallo	€ 10.00
+ITEM	Hamburger Maiale	€ 8.00
+ITEM	Involtini Agnello	€ 12.00
+ITEM	Tagliata Di Cavalloingredienti: rucola, olio extravergine d’oliva, grana a scaglie	€ 18.00
+ITEM	Tagliata Di Scottonaingredienti: grana a scaglie, olio extravergine d’oliva, rucola	€ 18.00
+ITEM	Tagliata Polloingredienti: grana a scaglie, olio extravergine d’oliva, rucola	€ 15.00
+ITEM	Bombette Miste	€ 15.00
+ITEM	Hamburger Scottona	€ 10.00
+ITEM	Strac. Maiale Bbqingredienti: salsa cheddar	€ 13.00
+ITEM	Strac. Cavallo Cacio-Pepe	€ 13..00
+ITEM	Arrosticini Diaframma Scottona	€ 12.00
+ITEM	Arrosticini Di Asino	€ 12.00
+ITEM	Arrosticini Di AgnelloCONTORNI DI VERDUREInsalata verde	€ 4.00
+ITEM	Insalata mista	€ 4..00
+ITEM	Patate al forno	€ 6.00
+ITEM	Verdure grigliate	€ 8.00
+HEAD	€ 12.00
+HEAD	PANINI
+ITEM	Brisket Scott. Piattoingredienti: patate forno	€ 18.00
+ITEM	Buns Hamb.cavalloingredienti: caciocavallo, cetriolo, cipolla caramellata, hamburger cavallo 200gr, pomodoro confit, salsa bbq...	€ 14.00
+ITEM	Ciabattina Capocollo Maialeingredienti: patatine, pomodoro a fette, ketchup, maionese, fettina capocollo maiale, formaggio, insalata	€ 9.00
+ITEM	Ciabattina Porchettaingredienti: caciocavallo, cipolla caramellata, pomodoro confit, porchetta artigianale, patate forno	€ 12.00
+ITEM	Ciabattina Fett. Scott.ingredienti: patatine, pomodoro a fette, ketchup, maionese, lattuga, fettina scottona, formaggio	€ 9.00
+ITEM	Ciabattina Bombetteingredienti: bombette miste, caciocavallo, insalata, pomodoro confit	€ 12.00
+ITEM	Buns Hamb. Polloingredienti: pomodoro a fette, lattuga, cheddar, hamburger pollo 180, salsa yogurt alle erbe	€ 10.00
+ITEM	Buns Hamb.maialinoingredienti: patatine, pomodoro a fette, ketchup, maionese, lattuga, formaggio, hamburger maiale 180gr	€ 10.00
+ITEM	Ciabattina Fett.cavalloingredienti: patatine, pomodoro a fette, ketchup, maionese, fettina di cavallo, lattuga, formaggio	€ 9.00
+ITEM	Ciabattina Pezzetti Al Sugo	€ 7.00
+ITEM	Buns Hamb. Scott.ingredienti: caciocavallo, cetriolo, hamburger scottona 200gr, pomodoro confit, salsa bbq white, zucchine...	€ 14.00
+ITEM	Buns Con Pulled Porkingredienti: buns, pulled pork, insalata coleslaw, cheddar, salsa bbq	€ 16.00
+ITEM	Buns Con Brisketingredienti: brisket scottona, buns, cheddar, patate forno, insalata coleslaw, salsa bbq whisky	€ 16.00
+ITEM	Ciabattina Sals. Dolceingredienti: salsiccia dolce, insalata, ketchup, maionese, formaggio, patatine, pomodoro a fette	€ 9.00
+ITEM	Ciabattina Sals. Piccanteingredienti: salsiccia piccante, insalata, ketchup, maionese, patatine, pomodoro a fette, formaggio	€ 9.00
+HEAD	BEVANDE
+ITEM	Acqua 1lt Frizzante	€ 2.50
+ITEM	Acqua 500cl Naturale	€ 1.50
+ITEM	Coca Cola Zero	€ 3.00
+ITEM	Estate' Limone	€ 3.00
+ITEM	Estathe' Pesca	€ 3.00
+ITEM	Fanta	€ 3.00
+ITEM	Acqua 1lt Naturale	€ 2.50
+ITEM	Acqua 500cl Frizzante	€ 1.50
+ITEM	Coca Cola	€ 3.00
+HEAD	BIRRE
+ITEM	Beck's	€ 3.00
+ITEM	Heineken	€ 3.00
+ITEM	Ichnusa	€ 4.00
+ITEM	Messina Cristalli Sale	€ 5.00
+ITEM	Peroni	€ 3.00
+ITEM	Solare 33cl (Ambrata)	€ 6.00
+ITEM	Solare 75cl (Ambrata)	€ 12.00
+ITEM	Zefira 33cl (Bionda)	€ 6.00
+ITEM	Zefira 75cl (Bionda)	€ 12.00
+ITEM	Ichnusa Non Filtrata	€ 4.00
+HEAD	DOLCI
+ITEM	Tiramisù	€ 6.00
+ITEM	Delizia al limoneSorbetto al limoneSoufflé al cioccolatoMENÙ GRILL DAY(Menu singolo, a persona, con misto di carne,contorni di verdure grigliate e patate al forno)	€6.00€4.00€6.00€25,00€
